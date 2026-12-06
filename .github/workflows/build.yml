@@ -16,6 +16,9 @@ jobs:
           channel: 'stable'
       - run: flutter create .
       - run: flutter pub get
+      - name: Allow Internet in Android
+        run: |
+          sed -i 's/<application/<application android:usesCleartextTraffic="true"/' android/app/src/main/AndroidManifest.xml
       - run: flutter build apk --release
       - uses: actions/upload-artifact@v4
         with:
