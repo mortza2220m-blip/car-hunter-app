@@ -14,13 +14,17 @@ jobs:
         with:
           flutter-version: '3.24.0'
           channel: 'stable'
-      - run: flutter create .
-      - run: flutter pub get
-      - name: Allow Internet in Android
+      - name: Create Android Structure
+        run: flutter create --org com.carhunter .
+      - name: Install Dependencies
+        run: flutter pub get
+      - name: Allow Internet Permission
         run: |
           sed -i 's/<application/<application android:usesCleartextTraffic="true"/' android/app/src/main/AndroidManifest.xml
-      - run: flutter build apk --release
-      - uses: actions/upload-artifact@v4
+      - name: Build App
+        run: flutter build apk --release
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
         with:
           name: app-release
           path: build/app/outputs/flutter-apk/app-release.apk
